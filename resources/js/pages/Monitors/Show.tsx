@@ -29,7 +29,7 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
     }
 
     function deleteMonitor() {
-        if (window.confirm(`Delete monitor "${monitor.name}" and all check history?`)) {
+        if (window.confirm(`モニター「${monitor.name}」とすべてのチェック履歴を削除しますか？`)) {
             router.delete(`/monitors/${monitor.id}`);
         }
     }
@@ -39,7 +39,7 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
                 <div>
                     <Link href="/dashboard" className="text-xs font-medium text-slate-400 hover:text-slate-200">
-                        ← Back to Monitors
+                        ← モニター一覧に戻る
                     </Link>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
                         <h1 className="text-2xl font-semibold tracking-tight text-white">{monitor.name}</h1>
@@ -49,13 +49,13 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
                                 href={`/status/${monitor.slug}`}
                                 className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-0.5 font-mono text-xs text-emerald-400 hover:bg-slate-800"
                             >
-                                Public Page ↗
+                                公開ページ ↗
                             </Link>
                         )}
                     </div>
                     <p className="mt-1 font-mono text-xs text-slate-400">
-                        {monitor.method} {monitor.url} · Expect HTTP {monitor.expected_status}
-                        {monitor.keyword ? ` · Keyword "${monitor.keyword}"` : ''}
+                        {monitor.method} {monitor.url} · 期待ステータス HTTP {monitor.expected_status}
+                        {monitor.keyword ? ` · キーワード "${monitor.keyword}"` : ''}
                     </p>
                 </div>
 
@@ -66,83 +66,83 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
                         disabled={probing}
                         className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
                     >
-                        {probing ? 'Probing...' : 'Run Check Now'}
+                        {probing ? 'プローブ中...' : '今すぐチェック'}
                     </button>
                     <button
                         type="button"
                         onClick={() => router.post(`/monitors/${monitor.id}/toggle`)}
                         className="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
                     >
-                        {monitor.status === 'paused' ? 'Resume' : 'Pause'}
+                        {monitor.status === 'paused' ? '再開' : '一時停止'}
                     </button>
                     <Link
                         href={`/monitors/${monitor.id}/edit`}
                         className="rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
                     >
-                        Edit
+                        編集
                     </Link>
                     <button
                         type="button"
                         onClick={deleteMonitor}
                         className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
                     >
-                        Delete
+                        削除
                     </button>
                 </div>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-4">
                 <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <p className="text-xs text-slate-400">Uptime (Last {metrics.total_checks})</p>
+                    <p className="text-xs text-slate-400">稼働率（直近 {metrics.total_checks} 回）</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-emerald-400">
                         {metrics.uptime_pct.toFixed(2)}%
                     </p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <p className="text-xs text-slate-400">Avg / P95 Latency</p>
+                    <p className="text-xs text-slate-400">平均 / P95 レイテンシ</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-white">
                         {metrics.avg_latency_ms}ms{' '}
                         <span className="text-sm font-normal text-amber-300">/ {metrics.p95_latency_ms}ms</span>
                     </p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <p className="text-xs text-slate-400">Last Check</p>
+                    <p className="text-xs text-slate-400">最終チェック</p>
                     <p className="mt-1 font-mono text-xl font-semibold text-slate-200">
                         {formatRelativeTime(monitor.last_checked_at)}
                     </p>
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <p className="text-xs text-slate-400">Interval / Threshold</p>
+                    <p className="text-xs text-slate-400">監視間隔 / しきい値</p>
                     <p className="mt-1 font-mono text-xl font-semibold text-slate-200">
-                        {monitor.interval_seconds}s / {monitor.failure_threshold}x
+                        {monitor.interval_seconds}秒 / {monitor.failure_threshold}回
                     </p>
                 </div>
             </div>
 
             <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-                <h2 className="mb-3 text-sm font-semibold text-white">Availability History (Last 40 Probes)</h2>
+                <h2 className="mb-3 text-sm font-semibold text-white">稼働履歴（直近40回のプローブ）</h2>
                 <UptimeBars checks={checks} slots={40} />
             </div>
 
             <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-                <h2 className="mb-4 text-sm font-semibold text-white">Latency Distribution</h2>
+                <h2 className="mb-4 text-sm font-semibold text-white">レイテンシ推移</h2>
                 <LatencyChart checks={checks} metrics={metrics} />
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-                    <h2 className="mb-4 text-sm font-semibold text-white">Recent Check Log</h2>
+                    <h2 className="mb-4 text-sm font-semibold text-white">直近のチェックログ</h2>
                     {checks.length === 0 ? (
-                        <p className="text-sm text-slate-400">No check results recorded yet.</p>
+                        <p className="text-sm text-slate-400">チェック結果はまだ記録されていません。</p>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left font-mono text-xs">
                                 <thead className="border-b border-slate-800 text-slate-500">
                                     <tr>
-                                        <th className="pb-2">Time</th>
-                                        <th className="pb-2">Status</th>
-                                        <th className="pb-2">Latency</th>
-                                        <th className="pb-2">Result</th>
+                                        <th className="pb-2">時刻</th>
+                                        <th className="pb-2">ステータス</th>
+                                        <th className="pb-2">レイテンシ</th>
+                                        <th className="pb-2">結果</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-800/70">
@@ -171,7 +171,7 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
                                                         </span>
                                                     ) : (
                                                         <span className="text-rose-300">
-                                                            {check.error_message ?? 'Failed'}
+                                                            {check.error_message ?? '失敗'}
                                                         </span>
                                                     )}
                                                 </td>
@@ -184,9 +184,9 @@ export default function MonitorsShow({ monitor, metrics, checks, incidents }: Mo
                 </div>
 
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-                    <h2 className="mb-4 text-sm font-semibold text-white">Incidents</h2>
+                    <h2 className="mb-4 text-sm font-semibold text-white">インシデント</h2>
                     {incidents.length === 0 ? (
-                        <p className="text-sm text-slate-400">Zero incidents for this monitor.</p>
+                        <p className="text-sm text-slate-400">このモニターのインシデントはありません。</p>
                     ) : (
                         <div className="space-y-3">
                             {incidents.map((incident) => (

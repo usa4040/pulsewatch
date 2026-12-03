@@ -69,7 +69,7 @@ func (w IncidentEscalation) escalateIncident(ctx context.Context) error {
 	update := models.IncidentUpdate{
 		IncidentID: incident.ID,
 		Kind:       models.UpdateEscalated,
-		Message:    "Incident remained unacknowledged after 15 minutes; severity escalated to major.",
+		Message:    "15分経過しても未対応のため、重要度を「重大（major）」にエスカレーションしました。",
 	}
 	if err := model.Create(ctx, &update); err != nil {
 		return err

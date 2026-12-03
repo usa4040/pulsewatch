@@ -32,13 +32,13 @@ func Store(r *web.Request) *web.Response {
 		if result.StatusCode != nil {
 			statusCode = *result.StatusCode
 		}
-		inertia.Flash(r, "toast", fmt.Sprintf("Probe succeeded: HTTP %d in %dms.", statusCode, result.LatencyMs))
+		inertia.Flash(r, "toast", fmt.Sprintf("プローブ成功: HTTP %d (%dms)", statusCode, result.LatencyMs))
 	} else {
-		reason := "probe failed"
+		reason := "プローブ失敗"
 		if result.ErrorMessage != nil {
 			reason = *result.ErrorMessage
 		}
-		inertia.Flash(r, "toast", fmt.Sprintf("Probe failed (%s).", reason))
+		inertia.Flash(r, "toast", fmt.Sprintf("プローブ失敗 (%s)", reason))
 	}
 
 	return web.RedirectRoute("monitors.show", "monitor", monitor.ID)
@@ -62,11 +62,11 @@ func StoreAll(r *web.Request) *web.Response {
 	}
 
 	if checked == 0 {
-		inertia.Flash(r, "toast", "No active monitors to check.")
+		inertia.Flash(r, "toast", "チェック対象の有効なモニターがありません。")
 	} else if failed > 0 {
-		inertia.Flash(r, "toast", fmt.Sprintf("Checked %d monitor(s) concurrently (%d failed).", checked, failed))
+		inertia.Flash(r, "toast", fmt.Sprintf("%d 件のモニターを並列チェックしました（%d 件失敗）。", checked, failed))
 	} else {
-		inertia.Flash(r, "toast", fmt.Sprintf("Checked %d monitor(s) concurrently: all healthy.", checked))
+		inertia.Flash(r, "toast", fmt.Sprintf("%d 件のモニターを並列チェックしました（すべて正常）。", checked))
 	}
 
 	return web.RedirectRoute("dashboard")

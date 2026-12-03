@@ -17,14 +17,14 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div className="sm:col-span-2">
                             <label htmlFor="name" className="block text-sm font-medium text-slate-200">
-                                Monitor Name
+                                モニター名
                             </label>
                             <input
                                 id="name"
                                 name="name"
                                 type="text"
                                 defaultValue={monitor?.name ?? ''}
-                                placeholder="e.g. Production Checkout API"
+                                placeholder="例: 本番決済 API"
                                 className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                                 required
                             />
@@ -33,7 +33,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div className="sm:col-span-2">
                             <label htmlFor="url" className="block text-sm font-medium text-slate-200">
-                                Target URL
+                                監視対象 URL
                             </label>
                             <input
                                 id="url"
@@ -49,7 +49,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div>
                             <label htmlFor="method" className="block text-sm font-medium text-slate-200">
-                                HTTP Method
+                                HTTP メソッド
                             </label>
                             <select
                                 id="method"
@@ -66,7 +66,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div>
                             <label htmlFor="expected_status" className="block text-sm font-medium text-slate-200">
-                                Expected HTTP Status
+                                期待する HTTP ステータス
                             </label>
                             <input
                                 id="expected_status"
@@ -85,25 +85,25 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div className="sm:col-span-2">
                             <label htmlFor="keyword" className="block text-sm font-medium text-slate-200">
-                                Response Body Keyword <span className="text-slate-500">(optional)</span>
+                                レスポンスキーワード <span className="text-slate-500">(任意)</span>
                             </label>
                             <input
                                 id="keyword"
                                 name="keyword"
                                 type="text"
                                 defaultValue={monitor?.keyword ?? ''}
-                                placeholder="e.g. ok"
+                                placeholder="例: ok"
                                 className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                             />
                             <p className="mt-1 text-xs text-slate-500">
-                                Probe fails if the response body does not contain this substring.
+                                レスポンス本文にこの文字列が含まれない場合、チェック失敗と判定します。
                             </p>
                             {errors.keyword && <p className="mt-1.5 text-xs text-rose-400">{errors.keyword}</p>}
                         </div>
 
                         <div>
                             <label htmlFor="interval_seconds" className="block text-sm font-medium text-slate-200">
-                                Check Interval (seconds)
+                                監視間隔 (秒)
                             </label>
                             <input
                                 id="interval_seconds"
@@ -122,7 +122,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div>
                             <label htmlFor="timeout_seconds" className="block text-sm font-medium text-slate-200">
-                                Timeout (seconds)
+                                タイムアウト (秒)
                             </label>
                             <input
                                 id="timeout_seconds"
@@ -141,7 +141,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
 
                         <div>
                             <label htmlFor="failure_threshold" className="block text-sm font-medium text-slate-200">
-                                Failure Threshold
+                                障害判定しきい値
                             </label>
                             <input
                                 id="failure_threshold"
@@ -154,7 +154,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
                                 required
                             />
                             <p className="mt-1 text-xs text-slate-500">
-                                Consecutive failures before opening an incident.
+                                インシデントを自動起票するまでの連続失敗回数。
                             </p>
                             {errors.failure_threshold && (
                                 <p className="mt-1.5 text-xs text-rose-400">{errors.failure_threshold}</p>
@@ -170,7 +170,7 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
                                     defaultChecked={monitor ? monitor.is_public : true}
                                     className="size-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500"
                                 />
-                                <span>Expose on Public Status Page</span>
+                                <span>公開ステータスページに掲載する</span>
                             </label>
                         </div>
                     </div>
@@ -180,14 +180,14 @@ export function MonitorForm({ action, method, submitLabel, cancelHref, monitor }
                             href={cancelHref}
                             className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
                         >
-                            Cancel
+                            キャンセル
                         </Link>
                         <button
                             type="submit"
                             disabled={processing}
                             className="rounded-lg bg-emerald-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
                         >
-                            {processing ? 'Saving...' : submitLabel}
+                            {processing ? '保存中...' : submitLabel}
                         </button>
                     </div>
                 </>

@@ -38,7 +38,7 @@ func demo(ctx context.Context) error {
 
 	now := date.Now(ctx)
 	user := models.User{
-		Name:            "Demo Engineer",
+		Name:            "デモエンジニア",
 		Email:           "demo@pulsewatch.dev",
 		EmailVerifiedAt: &now,
 		Password:        hashed,
@@ -195,10 +195,10 @@ func seedMonitorChecks(ctx context.Context, m models.Monitor, item demoMonitorSe
 }
 
 func seedDemoIncidents(ctx context.Context, user models.User, checkout, billing models.Monitor, now time.Time) error {
-	openSummary := "Webhook worker returning 503 across primary edge nodes after consecutive failed health probes."
+	openSummary := "連続したヘルスチェック失敗により、プライマリエッジノード上の Webhook ワーカーが 503 を返しています。"
 	openIncident := models.Incident{
 		MonitorID: checkout.ID,
-		Title:     "Checkout Webhook Worker is unreachable (503)",
+		Title:     "Checkout Webhook Worker が応答不能です (HTTP 503)",
 		Status:    models.IncidentInvestigating,
 		Severity:  models.SeverityMajor,
 		StartedAt: now.Add(-25 * time.Minute),
@@ -212,12 +212,12 @@ func seedDemoIncidents(ctx context.Context, user models.User, checkout, billing 
 		{
 			IncidentID: openIncident.ID,
 			Kind:       models.UpdateOpened,
-			Message:    "Monitor crossed failure threshold (2 consecutive 503 responses). Durable IncidentEscalation workflow started.",
+			Message:    "連続失敗しきい値（2回連続の 503 応答）を超過しました。Durable ワークフロー IncidentEscalation を起動しました。",
 		},
 		{
 			IncidentID: openIncident.ID,
 			Kind:       models.UpdateEscalated,
-			Message:    "Incident remained unacknowledged after 15m escalation window; severity elevated to major and alert dispatched.",
+			Message:    "15分の待機ウィンドウ後も未対応だったため、重要度を「重大（major）」に引き上げ、アラートメールを再送しました。",
 		},
 	}
 	for i := range openUpdates {
@@ -228,10 +228,10 @@ func seedDemoIncidents(ctx context.Context, user models.User, checkout, billing 
 
 	ackAt := now.Add(-6 * time.Hour)
 	resolvedAt := now.Add(-5*time.Hour - 40*time.Minute)
-	resolvedSummary := "Recovered automatically after upstream payment gateway connection pool drained."
+	resolvedSummary := "上流決済ゲートウェイのコネクションプール枯渇解消後、自動的に復旧しました。"
 	resolvedIncident := models.Incident{
 		MonitorID:      billing.ID,
-		Title:          "Internal Billing Sync experienced upstream 502 errors",
+		Title:          "Internal Billing Sync で上流 502 エラーが発生しました",
 		Status:         models.IncidentResolved,
 		Severity:       models.SeverityDegraded,
 		StartedAt:      now.Add(-6*time.Hour - 12*time.Minute),
@@ -247,18 +247,18 @@ func seedDemoIncidents(ctx context.Context, user models.User, checkout, billing 
 		{
 			IncidentID: resolvedIncident.ID,
 			Kind:       models.UpdateOpened,
-			Message:    "Monitor detected consecutive 502 Bad Gateway responses from billing sync service.",
+			Message:    "請求同期サービスからの連続した 502 Bad Gateway 応答を検知しました。",
 		},
 		{
 			IncidentID: resolvedIncident.ID,
 			UserID:     &user.ID,
 			Kind:       models.UpdateAcknowledged,
-			Message:    "Engineer acknowledged incident and began draining stale upstream connections.",
+			Message:    "担当者がインシデントを確認し、滞留していた上流コネクションのドレインを開始しました。",
 		},
 		{
 			IncidentID: resolvedIncident.ID,
 			Kind:       models.UpdateResolved,
-			Message:    "Endpoint returned HTTP 200 OK; incident marked resolved automatically.",
+			Message:    "エンドポイントが HTTP 200 OK を返したため、インシデントを自動解決しました。",
 		},
 	}
 	for i := range resolvedUpdates {

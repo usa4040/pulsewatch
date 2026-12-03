@@ -29,7 +29,7 @@ func (f *RegisterForm) Rules() validation.Rules {
 }
 
 func ShowRegister(r *web.Request) *web.Response {
-	head.Merge(r, head.Head{Title: "Create Account"})
+	head.Merge(r, head.Head{Title: "新規登録"})
 	return inertia.Render("Auth/Register")
 }
 
@@ -57,6 +57,6 @@ func StoreRegister(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "Account created. Welcome to PulseWatch!")
+	inertia.Flash(r, "toast", "アカウントを作成しました。PulseWatch へようこそ！")
 	return web.RedirectRoute("dashboard")
 }

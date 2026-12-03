@@ -190,7 +190,7 @@ func ensureOpenIncident(ctx context.Context, monitor *models.Monitor, now time.T
 
 	incident := models.Incident{
 		MonitorID: monitor.ID,
-		Title:     fmt.Sprintf("%s is failing health checks", monitor.Name),
+		Title:     fmt.Sprintf("%s のヘルスチェックが失敗しています", monitor.Name),
 		Status:    models.IncidentInvestigating,
 		Severity:  models.SeverityDegraded,
 		StartedAt: now,
@@ -200,7 +200,7 @@ func ensureOpenIncident(ctx context.Context, monitor *models.Monitor, now time.T
 		return fmt.Errorf("create incident: %w", err)
 	}
 
-	reason := "Health check failed."
+	reason := "ヘルスチェックに失敗しました。"
 	if errMsg != nil && *errMsg != "" {
 		reason = *errMsg
 	}
@@ -208,7 +208,7 @@ func ensureOpenIncident(ctx context.Context, monitor *models.Monitor, now time.T
 	update := models.IncidentUpdate{
 		IncidentID: incident.ID,
 		Kind:       models.UpdateOpened,
-		Message:    fmt.Sprintf("Monitor crossed failure threshold (%d consecutive failures): %s", monitor.ConsecutiveFailures, reason),
+		Message:    fmt.Sprintf("連続失敗がしきい値（%d回）に達したためインシデントを起票しました: %s", monitor.ConsecutiveFailures, reason),
 	}
 	if err := model.Create(ctx, &update); err != nil {
 		return fmt.Errorf("create incident update: %w", err)
@@ -250,7 +250,7 @@ func resolveOpenIncidents(ctx context.Context, monitor *models.Monitor, now time
 		update := models.IncidentUpdate{
 			IncidentID: inc.ID,
 			Kind:       models.UpdateResolved,
-			Message:    "Endpoint returned expected healthy response; incident resolved automatically.",
+			Message:    "エンドポイントが正常応答を返したため、インシデントを自動解決しました。",
 		}
 		if err := model.Create(ctx, &update); err != nil {
 			return fmt.Errorf("create resolved update: %w", err)

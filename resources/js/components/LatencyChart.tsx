@@ -22,7 +22,7 @@ export function LatencyChart({ checks, metrics }: LatencyChartProps) {
     if (checks.length === 0) {
         return (
             <div className="flex h-56 items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/50 text-sm text-slate-400">
-                Run a probe to collect latency telemetry.
+                プローブを実行するとレイテンシ計測グラフが表示されます。
             </div>
         );
     }
@@ -49,7 +49,7 @@ export function LatencyChart({ checks, metrics }: LatencyChartProps) {
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                     <span className="rounded-md border border-slate-800 bg-slate-950 px-2.5 py-1 text-slate-300">
-                        AVG <span className="text-emerald-400">{metrics.avg_latency_ms}ms</span>
+                        平均 <span className="text-emerald-400">{metrics.avg_latency_ms}ms</span>
                     </span>
                     <span className="rounded-md border border-slate-800 bg-slate-950 px-2.5 py-1 text-slate-300">
                         P50 <span className="text-sky-400">{metrics.p50_latency_ms}ms</span>
@@ -68,7 +68,7 @@ export function LatencyChart({ checks, metrics }: LatencyChartProps) {
                             · {active.check.latency_ms}ms
                         </span>
                     ) : (
-                        <span>Last {checks.length} probes</span>
+                        <span>直近 {checks.length} 回のプローブ</span>
                     )}
                 </div>
             </div>

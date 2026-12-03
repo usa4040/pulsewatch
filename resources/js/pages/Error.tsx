@@ -20,7 +20,7 @@ export default function Error({ error }: Props) {
                 href="/"
                 className="mt-6 rounded-lg border border-slate-800 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white"
             >
-                Return to Status Page
+                ステータスページに戻る
             </Link>
         </div>
     );

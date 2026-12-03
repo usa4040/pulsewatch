@@ -43,7 +43,7 @@ func Options() laravel.Options {
 		},
 		Head: head.Config{
 			Defaults: head.Head{
-				Description: "Full-stack uptime monitoring, concurrent probing, and durable incident escalation workflows built with Laravel for Go.",
+				Description: "Laravel for Go で構築されたフルスタックのアップタイム監視・並列プローブ・永続インシデントエスカレーションプラットフォーム。",
 				SiteName:    "PulseWatch",
 			},
 		},

@@ -22,7 +22,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
 
                     <nav className="flex items-center gap-3 text-sm">
                         <Link href="/" className="text-slate-300 transition hover:text-white">
-                            Status
+                            ステータス
                         </Link>
                         <a
                             href="/api/v1/status"
@@ -37,7 +37,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                 href="/dashboard"
                                 className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
                             >
-                                Open Console
+                                管理コンソール
                             </Link>
                         ) : (
                             <>
@@ -45,13 +45,13 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                                     href="/login"
                                     className="rounded-lg border border-slate-700 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-900"
                                 >
-                                    Sign In
+                                    ログイン
                                 </Link>
                                 <Link
                                     href="/register"
                                     className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
                                 >
-                                    Get Started
+                                    新規登録
                                 </Link>
                             </>
                         )}
@@ -62,7 +62,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
 
             <footer className="mt-12 border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-                PulseWatch · Real-time HTTP probing, concurrent checks & durable incident escalation workflows in Go.
+                PulseWatch · Laravel for Go によるリアルタイムHTTP監視・並列プローブ・永続インシデントエスカレーション
             </footer>
         </div>
     );

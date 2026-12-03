@@ -127,7 +127,7 @@ func Index(r *web.Request) *web.Response {
 		avgLatency = latencySum / latencyCount
 	}
 
-	head.Merge(r, head.Head{Title: "Dashboard"})
+	head.Merge(r, head.Head{Title: "監視コンソール"})
 
 	return inertia.Render("Dashboard/Index", inertia.Props{
 		"monitors": enriched,

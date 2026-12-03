@@ -108,22 +108,22 @@ export interface SharedPageProps {
 }
 
 export function formatRelativeTime(iso: string | null | undefined): string {
-    if (!iso) return 'Never';
+    if (!iso) return '未実行';
     const diffMs = Date.now() - new Date(iso).getTime();
     const diffSec = Math.max(0, Math.floor(diffMs / 1000));
-    if (diffSec < 60) return `${diffSec}s ago`;
+    if (diffSec < 60) return `${diffSec}秒前`;
     const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `${diffMin}m ago`;
+    if (diffMin < 60) return `${diffMin}分前`;
     const diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return `${diffHr}h ago`;
-    return `${Math.floor(diffHr / 24)}d ago`;
+    if (diffHr < 24) return `${diffHr}時間前`;
+    return `${Math.floor(diffHr / 24)}日前`;
 }
 
 export function formatTimestamp(iso: string | null | undefined): string {
     if (!iso) return '—';
-    return new Date(iso).toLocaleString('en-US', {
-        month: 'short',
-        day: 'numeric',
+    return new Date(iso).toLocaleString('ja-JP', {
+        month: '2-digit',
+        day: '2-digit',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',

@@ -16,7 +16,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	head.Merge(r, head.Head{Title: "System Status"})
+	head.Merge(r, head.Head{Title: "システムステータス"})
 
 	return inertia.Render("Status/Index", inertia.Props{
 		"status":    snapshot.Status,
@@ -60,7 +60,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	head.Merge(r, head.Head{Title: monitor.Name + " Status"})
+	head.Merge(r, head.Head{Title: monitor.Name + " のステータス"})
 
 	return inertia.Render("Status/Show", inertia.Props{
 		"monitor":   monitor,

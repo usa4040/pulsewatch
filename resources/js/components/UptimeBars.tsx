@@ -36,7 +36,7 @@ export function UptimeBars({ checks, slots = 30 }: UptimeBarsProps) {
                             type="button"
                             onMouseEnter={() => setHovered(check)}
                             onFocus={() => setHovered(check)}
-                            aria-label={`Check ${check.succeeded ? 'succeeded' : 'failed'} (${check.latency_ms}ms)`}
+                            aria-label={`チェック${check.succeeded ? '成功' : '失敗'} (${check.latency_ms}ms)`}
                             className={`flex-1 rounded-xs transition-transform hover:scale-y-110 focus:outline-none ${color}`}
                         />
                     );
@@ -55,9 +55,11 @@ export function UptimeBars({ checks, slots = 30 }: UptimeBarsProps) {
                 ) : (
                     <>
                         <span>
-                            {checks.length > 0 ? `${Math.min(checks.length, slots)} recent probes` : 'No probes yet'}
+                            {checks.length > 0
+                                ? `直近 ${Math.min(checks.length, slots)} 回のプローブ`
+                                : 'プローブ未実行'}
                         </span>
-                        <span>Now</span>
+                        <span>現在</span>
                     </>
                 )}
             </div>

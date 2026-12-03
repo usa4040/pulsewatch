@@ -38,7 +38,7 @@ func Acknowledge(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "Incident acknowledged.")
+	inertia.Flash(r, "toast", "インシデントの確認を記録しました（対応開始）。")
 	return web.Back()
 }
 
@@ -63,7 +63,7 @@ func StoreUpdate(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "Timeline update posted.")
+	inertia.Flash(r, "toast", "タイムラインに追記しました。")
 	return web.Back()
 }
 
@@ -83,6 +83,6 @@ func Resolve(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "Incident marked resolved.")
+	inertia.Flash(r, "toast", "インシデントを解決済みにしました。")
 	return web.Back()
 }

@@ -11,6 +11,12 @@ interface IncidentsIndexProps {
     };
 }
 
+const tabs = [
+    { key: 'all', label: 'すべて' },
+    { key: 'open', label: '対応中' },
+    { key: 'resolved', label: '解決済み' },
+] as const;
+
 export default function IncidentsIndex({ incidents, filters }: IncidentsIndexProps) {
     const activeTab = filters.status || 'all';
 
@@ -22,23 +28,25 @@ export default function IncidentsIndex({ incidents, filters }: IncidentsIndexPro
         <AppLayout>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-white">Incidents</h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-white">インシデント一覧</h1>
                     <p className="mt-1 text-sm text-slate-400">
-                        Automated failure detections, durable 15m workflow escalations, and responder timelines.
+                        自動検知された障害、15分Durableエスカレーションワークフロー、対応タイムラインを管理します。
                     </p>
                 </div>
 
                 <div className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1">
-                    {(['all', 'open', 'resolved'] as const).map((tab) => (
+                    {tabs.map((tab) => (
                         <button
-                            key={tab}
+                            key={tab.key}
                             type="button"
-                            onClick={() => setTab(tab)}
-                            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium capitalize transition ${
-                                activeTab === tab ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                            onClick={() => setTab(tab.key)}
+                            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+                                activeTab === tab.key
+                                    ? 'bg-slate-800 text-white'
+                                    : 'text-slate-400 hover:text-slate-200'
                             }`}
                         >
-                            {tab}
+                            {tab.label}
                         </button>
                     ))}
                 </div>
@@ -47,7 +55,7 @@ export default function IncidentsIndex({ incidents, filters }: IncidentsIndexPro
             <div className="mt-6 space-y-3">
                 {incidents.length === 0 ? (
                     <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
-                        No incidents match this filter.
+                        該当するインシデントはありません。
                     </div>
                 ) : (
                     incidents.map((incident) => (
@@ -64,17 +72,17 @@ export default function IncidentsIndex({ incidents, filters }: IncidentsIndexPro
                                         <h2 className="text-base font-semibold text-white">{incident.title}</h2>
                                     </div>
                                     <p className="text-xs text-slate-400">
-                                        Monitor:{' '}
+                                        モニター:{' '}
                                         <span className="font-medium text-slate-200">
                                             {incident.monitor?.name ?? `#${incident.monitor_id}`}
                                         </span>
                                         {incident.updates_count !== undefined &&
-                                            ` · ${incident.updates_count} timeline update(s)`}
+                                            ` · タイムライン ${incident.updates_count} 件`}
                                     </p>
                                 </div>
 
                                 <div className="text-right font-mono text-xs text-slate-400">
-                                    <p>Started {formatRelativeTime(incident.started_at)}</p>
+                                    <p>発生: {formatRelativeTime(incident.started_at)}</p>
                                     <p className="mt-0.5 text-slate-500">{formatTimestamp(incident.started_at)}</p>
                                 </div>
                             </div>

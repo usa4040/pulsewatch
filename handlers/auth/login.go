@@ -30,7 +30,7 @@ func (f *LoginForm) Rules() validation.Rules {
 }
 
 func ShowLogin(r *web.Request) *web.Response {
-	head.Merge(r, head.Head{Title: "Sign In"})
+	head.Merge(r, head.Head{Title: "ログイン"})
 	return inertia.Render("Auth/Login")
 }
 
@@ -45,7 +45,7 @@ func StoreLogin(r *web.Request) *web.Response {
 
 	if _, err := rate.Check(r, key, limit); err != nil {
 		if tooMany, ok := errors.AsType[*rate.TooManyAttemptsError](err); ok {
-			return web.Fail(tooMany.On("email", "Too many login attempts. Please try again shortly."))
+			return web.Fail(tooMany.On("email", "ログイン試行回数が上限に達しました。しばらくしてから再度お試しください。"))
 		}
 		return web.Fail(err)
 	}
@@ -56,7 +56,7 @@ func StoreLogin(r *web.Request) *web.Response {
 	}
 
 	_ = rate.Clear(r, key)
-	inertia.Flash(r, "toast", "Welcome back to PulseWatch.")
+	inertia.Flash(r, "toast", "PulseWatch へようこそ。")
 
 	return auth.RedirectIntendedRoute("dashboard")
 }
@@ -66,14 +66,14 @@ func DemoLogin(r *web.Request) *web.Response {
 		WhereEq("email", "demo@pulsewatch.dev").
 		First(r)
 	if err != nil {
-		return web.Invalid("email", "Demo account is not seeded yet. Run db:seed first.")
+		return web.Invalid("email", "デモアカウントがまだ投入されていません。先に db:seed を実行してください。")
 	}
 
 	if err := auth.Login(r, &user, false); err != nil {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "toast", "Signed in as Demo Engineer.")
+	inertia.Flash(r, "toast", "デモエンジニアとしてログインしました。")
 	return web.RedirectRoute("dashboard")
 }
 

@@ -29,14 +29,14 @@ func Store(r *web.Request) *web.Response {
 		}); err != nil {
 			return web.Fail(err)
 		}
-		inertia.Flash(r, "toast", "Monitor resumed.")
+		inertia.Flash(r, "toast", "モニターの監視を再開しました。")
 	} else {
 		if err := model.Update(r, &monitor, db.Values{
 			"status": models.MonitorPaused,
 		}); err != nil {
 			return web.Fail(err)
 		}
-		inertia.Flash(r, "toast", "Monitor paused.")
+		inertia.Flash(r, "toast", "モニターを一時停止しました。")
 	}
 
 	_ = cache.Forget(r, actions.PublicStatusCacheKey)

@@ -41,7 +41,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	head.Merge(r, head.Head{Title: "Incidents"})
+	head.Merge(r, head.Head{Title: "インシデント一覧"})
 
 	return inertia.Render("Incidents/Index", inertia.Props{
 		"incidents": incidents,

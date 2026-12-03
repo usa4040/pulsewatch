@@ -31,7 +31,7 @@ func AcknowledgeIncident(ctx context.Context, incident *models.Incident, userID 
 		IncidentID: incident.ID,
 		UserID:     &userID,
 		Kind:       models.UpdateAcknowledged,
-		Message:    "Incident acknowledged by responder.",
+		Message:    "担当者がインシデントを確認し、対応を開始しました。",
 	}
 	if err := model.Create(ctx, &update); err != nil {
 		return fmt.Errorf("create acknowledged update: %w", err)
@@ -78,7 +78,7 @@ func ResolveIncident(ctx context.Context, incident *models.Incident, userID int6
 		IncidentID: incident.ID,
 		UserID:     &userID,
 		Kind:       models.UpdateResolved,
-		Message:    "Incident marked resolved by responder.",
+		Message:    "担当者によりインシデントが解決済みとしてマークされました。",
 	}
 	if err := model.Create(ctx, &update); err != nil {
 		return fmt.Errorf("create resolved update: %w", err)

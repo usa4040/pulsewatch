@@ -41,7 +41,7 @@ func (f *MonitorForm) Rules() validation.Rules {
 }
 
 func Create(r *web.Request) *web.Response {
-	head.Merge(r, head.Head{Title: "New Monitor"})
+	head.Merge(r, head.Head{Title: "新規モニター作成"})
 	return inertia.Render("Monitors/Create")
 }
 
@@ -75,7 +75,7 @@ func Store(r *web.Request) *web.Response {
 	}
 
 	_ = cache.Forget(r, actions.PublicStatusCacheKey)
-	inertia.Flash(r, "toast", "Monitor created.")
+	inertia.Flash(r, "toast", "モニターを作成しました。")
 
 	return web.RedirectRoute("monitors.show", "monitor", monitor.ID)
 }
@@ -132,7 +132,7 @@ func Edit(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	head.Merge(r, head.Head{Title: "Edit " + monitor.Name})
+	head.Merge(r, head.Head{Title: monitor.Name + " の編集"})
 
 	return inertia.Render("Monitors/Edit", inertia.Props{
 		"monitor": monitor,
@@ -178,7 +178,7 @@ func Update(r *web.Request) *web.Response {
 	}
 
 	_ = cache.Forget(r, actions.PublicStatusCacheKey)
-	inertia.Flash(r, "toast", "Monitor updated.")
+	inertia.Flash(r, "toast", "モニターを更新しました。")
 
 	return web.RedirectRoute("monitors.show", "monitor", monitor.ID)
 }
@@ -198,7 +198,7 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	_ = cache.Forget(r, actions.PublicStatusCacheKey)
-	inertia.Flash(r, "toast", "Monitor deleted.")
+	inertia.Flash(r, "toast", "モニターを削除しました。")
 
 	return web.RedirectRoute("dashboard")
 }

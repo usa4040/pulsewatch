@@ -7,9 +7,9 @@ export default function Register() {
             <div className="mx-auto max-w-md py-8">
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
                     <div className="mb-6">
-                        <h1 className="text-xl font-semibold text-white">Create your PulseWatch account</h1>
+                        <h1 className="text-xl font-semibold text-white">アカウント新規登録</h1>
                         <p className="mt-1 text-sm text-slate-400">
-                            Start monitoring HTTP services with durable escalation workflows.
+                            HTTPエンドポイントの監視と永続エスカレーションワークフローを始めましょう。
                         </p>
                     </div>
 
@@ -18,7 +18,7 @@ export default function Register() {
                             <>
                                 <div>
                                     <label htmlFor="name" className="block text-sm font-medium text-slate-200">
-                                        Name
+                                        お名前
                                     </label>
                                     <input
                                         id="name"
@@ -33,7 +33,7 @@ export default function Register() {
 
                                 <div>
                                     <label htmlFor="email" className="block text-sm font-medium text-slate-200">
-                                        Email address
+                                        メールアドレス
                                     </label>
                                     <input
                                         id="email"
@@ -48,7 +48,7 @@ export default function Register() {
 
                                 <div>
                                     <label htmlFor="password" className="block text-sm font-medium text-slate-200">
-                                        Password
+                                        パスワード
                                     </label>
                                     <input
                                         id="password"
@@ -68,7 +68,7 @@ export default function Register() {
                                         htmlFor="password_confirmation"
                                         className="block text-sm font-medium text-slate-200"
                                     >
-                                        Confirm Password
+                                        パスワード（確認）
                                     </label>
                                     <input
                                         id="password_confirmation"
@@ -85,16 +85,16 @@ export default function Register() {
                                     disabled={processing}
                                     className="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
                                 >
-                                    {processing ? 'Creating account...' : 'Create Account'}
+                                    {processing ? '登録中...' : 'アカウントを作成'}
                                 </button>
                             </>
                         )}
                     </Form>
 
                     <p className="mt-5 text-center text-xs text-slate-400">
-                        Already have an account?{' '}
+                        すでにアカウントをお持ちですか？{' '}
                         <Link href="/login" className="font-medium text-emerald-400 hover:underline">
-                            Sign in
+                            ログイン
                         </Link>
                     </p>
                 </div>

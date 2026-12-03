@@ -9,9 +9,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
     const url = page.url;
 
     const navItems = [
-        { href: '/dashboard', label: 'Monitors', active: url.startsWith('/dashboard') || url.startsWith('/monitors') },
-        { href: '/incidents', label: 'Incidents', active: url.startsWith('/incidents') },
-        { href: '/', label: 'Public Status', active: url === '/' || url.startsWith('/status') },
+        { href: '/dashboard', label: 'モニター', active: url.startsWith('/dashboard') || url.startsWith('/monitors') },
+        { href: '/incidents', label: 'インシデント', active: url.startsWith('/incidents') },
+        { href: '/', label: '公開ステータス', active: url === '/' || url.startsWith('/status') },
     ];
 
     return (
@@ -54,7 +54,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                             onClick={() => router.post('/logout')}
                             className="rounded-lg border border-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-900 hover:text-white"
                         >
-                            Sign Out
+                            ログアウト
                         </button>
                     </div>
                 </div>
