@@ -1,0 +1,31 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+{{if .Escalated}}
+<h1>Incident Escalated to Major</h1>
+<p>
+    Incident <strong>#{{.Incident.ID}}</strong> for <strong>{{.Monitor.Name}}</strong> has remained
+    unacknowledged past the 15-minute escalation window and has been elevated to <strong>major</strong> severity.
+</p>
+{{else}}
+<h1>Monitor Down Alert</h1>
+<p>
+    <strong>{{.Monitor.Name}}</strong> has failed consecutive health checks and triggered incident
+    <strong>#{{.Incident.ID}}</strong>.
+</p>
+{{end}}
+
+{{template "mail::panel" (render "details" .)}}
+
+{{template "mail::button" (dict
+    "Label" "Inspect Incident"
+    "URL" (route "incidents.show" "incident" .Incident.ID)
+)}}
+{{end}}
+
+{{define "details"}}
+<strong>Monitor:</strong> {{.Monitor.Name}}<br>
+<strong>Target URL:</strong> {{.Monitor.URL}}<br>
+<strong>Status:</strong> {{.Incident.Status}} ({{.Incident.Severity}})<br>
+{{if .Monitor.LastError}}<strong>Last Error:</strong> {{.Monitor.LastError}}{{end}}
+{{end}}
